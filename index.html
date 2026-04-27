@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1P OS — One Person Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inconsolata:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:    #f5f0e8;
+  --paper2:   #ede8dc;
+  --paper3:   #e4ddd0;
+  --ink:      #1a1612;
+  --ink2:     #3d3530;
+  --ink3:     #6b6058;
+  --ink4:     #9e968e;
+  --ink5:     #c4bcb4;
+  --gold:     #b8860b;
+  --gold2:    #d4a017;
+  --gold-bg:  rgba(184,134,11,0.08);
+  --red:      #8b2020;
+  --red-bg:   rgba(139,32,32,0.08);
+  --green:    #1a5c2a;
+  --green-bg: rgba(26,92,42,0.08);
+  --blue:     #1a3a5c;
+  --blue-bg:  rgba(26,58,92,0.08);
+  --border:   rgba(26,22,18,0.1);
+  --border2:  rgba(26,22,18,0.18);
+  --display:  'Playfair Display', Georgia, serif;
+  --body:     'Lora', Georgia, serif;
+  --mono:     'Inconsolata', monospace;
+  --shadow:   0 2px 16px rgba(26,22,18,0.08), 0 1px 4px rgba(26,22,18,0.06);
+  --shadow2:  0 8px 32px rgba(26,22,18,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper2);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Paper texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.4;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 31px,
+      rgba(26,22,18,0.03) 31px, rgba(26,22,18,0.03) 32px);
+}
+
+/* ── Masthead ── */
+.masthead {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0;
+  position: sticky; top: 0; z-index: 200;
+}
+.masthead-inner {
+  display: flex; align-items: stretch;
+  max-width: 1400px; margin: 0 auto;
+}
+.masthead-brand {
+  padding: 14px 28px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; gap: 12px;
+}
+.brand-title {
+  font-family: var(--display); font-size: 15px; font-weight: 700;
+  letter-spacing: 0.05em; color: var(--paper);
+  white-space: nowrap;
+}
+.brand-sub {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  white-space: nowrap;
+}
+.brand-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.15); }
+
+.masthead-nav {
+  display: flex; align-items: stretch; flex: 1;
+  padding: 0 8px;
+}
+.nav-item {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0 18px;
+  color: rgba(255,255,255,0.45);
+  background: none; border: none; cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 6px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.nav-item:hover { color: rgba(255,255,255,0.75); }
+.nav-item.active { color: var(--gold2); border-bottom-color: var(--gold2); }
+
+.masthead-right {
+  padding: 12px 24px;
+  border-left: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; gap: 12px;
+  margin-left: auto;
+}
+.date-display {
+  font-family: var(--mono); font-size: 11px;
+  color: rgba(255,255,255,0.4); letter-spacing: 0.05em;
+  text-align: right; line-height: 1.5;
+}
+
+/* ── App Shell ── */
+.app {
+  max-width: 1400px; margin: 0 auto;
+  padding: 32px 28px 80px;
+  position: relative; z-index: 1;
+}
+
+/* ── Pages ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── Page headers ── */
+.page-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+.page-title {
+  font-family: var(--display); font-size: 36px; font-weight: 700;
+  line-height: 1; letter-spacing: -0.02em;
+}
+.page-title span { color: var(--gold); }
+.page-subtitle {
+  font-family: var(--body); font-size: 14px; font-style: italic;
+  color: var(--ink3); margin-top: 4px;
+}
+
+/* ── Buttons ── */
+.btn {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 9px 18px; border: 1.5px solid var(--ink3);
+  background: transparent; color: var(--ink2);
+  cursor: pointer; transition: all 0.15s;
+}
+.btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-primary:hover { background: var(--ink2); }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: white; font-weight: 600; }
+.btn-gold:hover { background: var(--gold2); border-color: var(--gold2); }
+.btn-sm { padding: 5px 12px; font-size: 10px; }
+.btn-ghost { border-color: transparent; color: var(--ink4); }
+.btn-ghost:hover { border-color: var(--ink5); background: transparent; color: var(--ink2); }
+
+/* ── Cards ── */
+.card {
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 24px; box-shadow: var(--shadow);
+  position: relative;
+}
+.card-title {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink4);
+  margin-bottom: 12px;
+}
+
+/* ═══════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════ */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 20px;
+}
+
+/* Runway hero */
+.runway-card {
+  grid-column: 1 / 3;
+  background: var(--ink); color: var(--paper);
+  padding: 32px; box-shadow: var(--shadow2);
+  position: relative; overflow: hidden;
+}
+.runway-card::before {
+  content: 'RUNWAY';
+  position: absolute; right: -20px; top: -20px;
+  font-family: var(--display); font-size: 120px; font-weight: 900;
+  color: rgba(255,255,255,0.04); pointer-events: none;
+  letter-spacing: -0.05em; line-height: 1;
+}
+.runway-months {
+  font-family: var(--display); font-size: 80px; font-weight: 900;
+  line-height: 1; letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+.runway-months.critical { color: #e05050; }
+.runway-months.warning  { color: var(--gold2); }
+.runway-months.healthy  { color: #5cb878; }
+.runway-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+}
+.runway-bar-track {
+  height: 6px; background: rgba(255,255,255,0.1);
+  position: relative; overflow: hidden; margin-bottom: 16px;
+}
+.runway-bar-fill {
+  height: 100%;
+  transition: width 1s cubic-bezier(0.22,1,0.36,1);
+}
+.runway-stats {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0; border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+}
+.rstat { }
+.rstat-val {
+  font-family: var(--display); font-size: 22px; font-weight: 700;
+  line-height: 1; margin-bottom: 2px;
+}
+.rstat-val.green { color: #5cb878; }
+.rstat-val.red   { color: #e05050; }
+.rstat-val.gold  { color: var(--gold2); }
+.rstat-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+}
+
+/* Stat cards */
+.stat-card {
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 20px; box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.stat-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+}
+.stat-card.gold-accent::after  { background: var(--gold); }
+.stat-card.green-accent::after { background: #5cb878; }
+.stat-card.red-accent::after   { background: #c04040; }
+.stat-card.blue-accent::after  { background: #4a7aaa; }
+
+.stat-val {
+  font-family: var(--display); font-size: 32px; font-weight: 700;
+  line-height: 1; letter-spacing: -0.02em; margin-bottom: 4px;
+}
+.stat-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink4);
+}
+.stat-change {
+  font-family: var(--mono); font-size: 11px; margin-top: 8px;
+}
+.stat-change.up   { color: var(--green); }
+.stat-change.down { color: var(--red); }
+
+/* Today section */
+.today-card {
+  grid-column: 3 / 5;
+  grid-row: 1 / 3;
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 24px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.today-date {
+  font-family: var(--display); font-size: 42px; font-weight: 900;
+  line-height: 1; letter-spacing: -0.03em; color: var(--ink);
+  margin-bottom: 4px;
+}
+.today-day {
+  font-family: var(--body); font-size: 14px; font-style: italic;
+  color: var(--ink3); margin-bottom: 24px;
+  border-bottom: 1px solid var(--border); padding-bottom: 16px;
+}
+.today-section { margin-bottom: 20px; }
+.today-section-title {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink4);
+  margin-bottom: 10px;
+}
+.today-todo-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.todo-check {
+  width: 16px; height: 16px; border: 1.5px solid var(--ink4);
+  flex-shrink: 0; margin-top: 2px; cursor: pointer;
+  transition: all 0.15s; display: grid; place-items: center;
+  font-size: 10px;
+}
+.todo-check.done { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.todo-text { font-size: 14px; flex: 1; line-height: 1.4; }
+.todo-text.done { text-decoration: line-through; color: var(--ink4); }
+.today-add {
+  display: flex; gap: 8px; margin-top: 12px;
+}
+.today-input {
+  flex: 1; font-family: var(--body); font-size: 13px;
+  padding: 7px 10px; border: 1px solid var(--border2);
+  background: var(--paper2); outline: none; color: var(--ink);
+  transition: border-color 0.15s;
+}
+.today-input:focus { border-color: var(--ink3); }
+.today-input::placeholder { color: var(--ink5); font-style: italic; }
+
+/* Overdue alerts */
+.alerts-row {
+  grid-column: 1 / 3;
+}
+.alert-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  margin-bottom: 8px; box-shadow: var(--shadow);
+}
+.alert-item.danger { border-left-color: var(--red); }
+.alert-item.ok     { border-left-color: var(--green); display: none; }
+.alert-icon { font-size: 16px; flex-shrink: 0; }
+.alert-text { flex: 1; font-size: 14px; color: var(--ink2); }
+.alert-text strong { font-weight: 600; }
+.alert-action { flex-shrink: 0; }
+
+/* Revenue chart */
+.revenue-chart-card {
+  grid-column: 1 / 3;
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 24px; box-shadow: var(--shadow);
+}
+.bar-chart {
+  display: flex; align-items: flex-end; gap: 8px;
+  height: 80px; margin-top: 16px;
+}
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bar-fill {
+  width: 100%; background: var(--gold);
+  transition: height 1s cubic-bezier(0.22,1,0.36,1);
+  min-height: 2px;
+}
+.bar-fill.current { background: var(--ink); }
+.bar-label { font-family: var(--mono); font-size: 9px; color: var(--ink4); }
+.bar-val   { font-family: var(--mono); font-size: 9px; color: var(--ink3); }
+
+/* ═══════════════════════════════════════
+   CLIENTS (CRM)
+═══════════════════════════════════════ */
+.clients-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.client-card {
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 0; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 4px 1fr;
+  overflow: hidden; cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.client-card:hover { box-shadow: var(--shadow2); transform: translateY(-1px); }
+.client-accent { width: 4px; flex-shrink: 0; }
+.client-body { padding: 18px 20px; }
+.client-row1 {
+  display: flex; align-items: baseline;
+  justify-content: space-between; margin-bottom: 4px;
+}
+.client-name {
+  font-family: var(--display); font-size: 18px; font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.client-value {
+  font-family: var(--mono); font-size: 14px; font-weight: 600;
+  color: var(--green);
+}
+.client-row2 {
+  display: flex; align-items: center; gap: 16px;
+  font-family: var(--mono); font-size: 11px; color: var(--ink4);
+}
+.client-last-contact {
+  display: flex; align-items: center; gap: 6px;
+}
+.contact-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.contact-dot.fresh  { background: var(--green); }
+.contact-dot.stale  { background: var(--gold); }
+.contact-dot.danger { background: var(--red); }
+.client-status-chip {
+  font-family: var(--mono); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 8px; border: 1px solid;
+}
+.status-active   { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+.status-prospect { color: var(--gold);  border-color: var(--gold);  background: var(--gold-bg); }
+.status-inactive { color: var(--ink4);  border-color: var(--ink5);  background: transparent; }
+.status-lead     { color: var(--blue);  border-color: var(--blue);  background: var(--blue-bg); }
+
+/* Add client form */
+.add-form {
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 24px; box-shadow: var(--shadow); margin-bottom: 24px;
+  display: none;
+}
+.add-form.open { display: block; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink4);
+}
+.field-input {
+  font-family: var(--body); font-size: 14px;
+  padding: 9px 12px; border: 1px solid var(--border2);
+  background: var(--paper2); color: var(--ink); outline: none;
+  transition: border-color 0.15s;
+}
+.field-input:focus { border-color: var(--ink2); }
+.field-input::placeholder { color: var(--ink5); font-style: italic; }
+select.field-input { appearance: none; cursor: pointer; }
+
+/* ═══════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════ */
+.projects-cols {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; align-items: start;
+}
+.project-col-header {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 10px 14px; margin-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.col-count {
+  font-family: var(--mono); font-size: 10px;
+  background: var(--ink); color: var(--paper);
+  width: 20px; height: 20px; display: grid; place-items: center;
+  border-radius: 50%;
+}
+.project-card {
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 16px; margin-bottom: 10px; box-shadow: var(--shadow);
+  cursor: pointer; transition: all 0.15s;
+}
+.project-card:hover { box-shadow: var(--shadow2); transform: translateY(-2px); }
+.project-name {
+  font-family: var(--display); font-size: 15px; font-weight: 600;
+  margin-bottom: 4px;
+}
+.project-client {
+  font-family: var(--mono); font-size: 10px; color: var(--ink4);
+  margin-bottom: 10px;
+}
+.project-value {
+  font-family: var(--mono); font-size: 13px; font-weight: 600;
+  color: var(--green); margin-bottom: 8px;
+}
+.project-deadline {
+  font-family: var(--mono); font-size: 10px; color: var(--ink4);
+  display: flex; align-items: center; gap: 4px;
+}
+.project-deadline.overdue { color: var(--red); }
+.deadline-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   INVOICES
+═══════════════════════════════════════ */
+.invoices-table {
+  background: var(--paper); border: 1px solid var(--border);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.inv-header {
+  display: grid; grid-template-columns: 100px 1fr 120px 120px 100px 100px;
+  background: var(--paper3); border-bottom: 2px solid var(--ink);
+  padding: 10px 20px;
+}
+.inv-cell {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink4);
+}
+.inv-row {
+  display: grid; grid-template-columns: 100px 1fr 120px 120px 100px 100px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  align-items: center; transition: background 0.1s;
+}
+.inv-row:hover { background: var(--paper2); }
+.inv-row:last-child { border-bottom: none; }
+.inv-num { font-family: var(--mono); font-size: 12px; color: var(--ink3); }
+.inv-client { font-size: 14px; font-weight: 500; }
+.inv-amount { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+.inv-date { font-family: var(--mono); font-size: 12px; color: var(--ink4); }
+.inv-status-chip {
+  font-family: var(--mono); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 8px; border: 1px solid; display: inline-block;
+}
+.inv-paid     { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+.inv-sent     { color: var(--gold);  border-color: var(--gold);  background: var(--gold-bg); }
+.inv-overdue  { color: var(--red);   border-color: var(--red);   background: var(--red-bg); }
+.inv-draft    { color: var(--ink4);  border-color: var(--ink5);  background: transparent; }
+
+/* Invoices summary strip */
+.inv-summary {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border: 1px solid var(--border); margin-bottom: 20px;
+  background: var(--paper); box-shadow: var(--shadow);
+}
+.inv-sum-cell {
+  padding: 20px; border-right: 1px solid var(--border);
+  text-align: center;
+}
+.inv-sum-cell:last-child { border-right: none; }
+.inv-sum-val {
+  font-family: var(--display); font-size: 28px; font-weight: 700;
+  line-height: 1; margin-bottom: 4px;
+}
+.inv-sum-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink4);
+}
+
+/* ═══════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════ */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.settings-section {
+  background: var(--paper); border: 1px solid var(--border);
+  padding: 24px; box-shadow: var(--shadow);
+}
+.settings-title {
+  font-family: var(--display); font-size: 20px; font-weight: 600;
+  margin-bottom: 20px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Modals ── */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(26,22,18,0.6); align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--paper); border: 1px solid var(--border2);
+  padding: 32px; max-width: 560px; width: 100%;
+  box-shadow: var(--shadow2); max-height: 90vh; overflow-y: auto;
+}
+.modal-title {
+  font-family: var(--display); font-size: 24px; font-weight: 700;
+  margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.modal-actions { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+
+/* ── Dividers ── */
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper2); }
+::-webkit-scrollbar-thumb { background: var(--ink5); }
+
+/* ── Animations ── */
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.fade-in { animation: fadeIn 0.35s ease forwards; }
+
+@keyframes slideIn { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:none} }
+
+/* ── Empty states ── */
+.empty-state {
+  text-align: center; padding: 60px 40px;
+  font-family: var(--body); font-style: italic;
+  color: var(--ink4); font-size: 16px;
+  border: 1px dashed var(--border2);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  .runway-card, .today-card, .alerts-row, .revenue-chart-card { grid-column: 1 / -1; }
+  .projects-cols { grid-template-columns: 1fr 1fr; }
+  .inv-header, .inv-row { grid-template-columns: 80px 1fr 100px 80px; }
+  .inv-row > *:nth-child(4), .inv-header > *:nth-child(4) { display: none; }
+  .inv-row > *:nth-child(6), .inv-header > *:nth-child(6) { display: none; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Masthead ── -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-brand">
+      <div>
+        <div class="brand-title">1P OS</div>
+        <div class="brand-sub">One Person Company</div>
+      </div>
+    </div>
+    <nav class="masthead-nav">
+      <button class="nav-item active" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="nav-item" onclick="showPage('clients')">Clients</button>
+      <button class="nav-item" onclick="showPage('projects')">Projects</button>
+      <button class="nav-item" onclick="showPage('invoices')">Invoices</button>
+      <button class="nav-item" onclick="showPage('settings')">Settings</button>
+    </nav>
+    <div class="masthead-right">
+      <div class="date-display" id="dateDisplay"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── App ── -->
+<div class="app">
+
+<!-- ════════════════════════════════
+     DASHBOARD
+════════════════════════════════ -->
+<div id="page-dashboard" class="page active fade-in">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Good <span id="greeting">morning</span>, <span id="userName">Founder</span>.</div>
+      <div class="page-subtitle" id="dashSubtitle">Here's where your business stands today.</div>
+    </div>
+    <button class="btn btn-primary" onclick="showPage('invoices');openAddInvoice()">+ New Invoice</button>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- Runway -->
+    <div class="runway-card">
+      <div class="runway-label">Revenue Runway</div>
+      <div class="runway-months healthy" id="runwayMonths">—</div>
+      <div class="runway-label" style="margin-top:4px">months of operation</div>
+      <div class="runway-bar-track" style="margin:20px 0 8px">
+        <div class="runway-bar-fill" id="runwayBar" style="width:0%"></div>
+      </div>
+      <div class="runway-stats">
+        <div class="rstat">
+          <div class="rstat-val green" id="runwayMRR">$0</div>
+          <div class="rstat-label">Monthly Revenue</div>
+        </div>
+        <div class="rstat">
+          <div class="rstat-val red" id="runwayBurn">$0</div>
+          <div class="rstat-label">Monthly Expenses</div>
+        </div>
+        <div class="rstat">
+          <div class="rstat-val gold" id="runwayCash">$0</div>
+          <div class="rstat-label">Cash on Hand</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today -->
+    <div class="today-card">
+      <div class="today-date" id="todayDate">—</div>
+      <div class="today-day" id="todayDay">—</div>
+      <div class="today-section">
+        <div class="today-section-title">Today's Tasks</div>
+        <div id="todayTodos"></div>
+        <div class="today-add">
+          <input class="today-input" id="todoInput" placeholder="Add a task…"
+                 onkeydown="if(event.key==='Enter')addTodo()">
+          <button class="btn btn-sm btn-primary" onclick="addTodo()">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-card gold-accent">
+      <div class="card-title">Receivable</div>
+      <div class="stat-val" id="statReceivable">$0</div>
+      <div class="stat-label">Outstanding invoices</div>
+    </div>
+    <div class="stat-card green-accent">
+      <div class="card-title">Active Clients</div>
+      <div class="stat-val" id="statActiveClients">0</div>
+      <div class="stat-label">Paying this month</div>
+    </div>
+    <div class="stat-card blue-accent">
+      <div class="card-title">Active Projects</div>
+      <div class="stat-val" id="statActiveProjects">0</div>
+      <div class="stat-label">In progress</div>
+    </div>
+    <div class="stat-card red-accent">
+      <div class="card-title">Overdue</div>
+      <div class="stat-val" id="statOverdue" style="color:var(--red)">$0</div>
+      <div class="stat-label">Past due invoices</div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="alerts-row" id="alertsRow"></div>
+
+    <!-- Revenue chart -->
+    <div class="revenue-chart-card">
+      <div class="card-title">Revenue (Last 6 Months)</div>
+      <div class="bar-chart" id="revenueChart"></div>
+    </div>
+
+    <!-- Overdue clients -->
+    <div class="card" style="grid-column:3/5">
+      <div class="card-title">Clients — Contact Due</div>
+      <div id="contactDueList"></div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     CLIENTS
+════════════════════════════════ -->
+<div id="page-clients" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Client <span>Ledger</span></div>
+      <div class="page-subtitle">Everyone you work with, last contact, lifetime value.</div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn" onclick="toggleAddClient()">+ Add Client</button>
+    </div>
+  </div>
+
+  <!-- Add form -->
+  <div class="add-form" id="addClientForm">
+    <div style="font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:20px">New Client</div>
+    <div class="form-grid">
+      <div class="field"><div class="field-label">Company / Name</div>
+        <input class="field-input" id="cl-name" placeholder="Acme Corp"></div>
+      <div class="field"><div class="field-label">Contact Person</div>
+        <input class="field-input" id="cl-contact" placeholder="Jane Smith"></div>
+      <div class="field"><div class="field-label">Email</div>
+        <input class="field-input" id="cl-email" placeholder="jane@acme.com" type="email"></div>
+      <div class="field"><div class="field-label">Status</div>
+        <select class="field-input" id="cl-status">
+          <option value="active">Active</option>
+          <option value="prospect">Prospect</option>
+          <option value="lead">Lead</option>
+          <option value="inactive">Inactive</option>
+        </select></div>
+      <div class="field"><div class="field-label">Monthly Value ($)</div>
+        <input class="field-input" id="cl-value" placeholder="0" type="number"></div>
+      <div class="field"><div class="field-label">Industry</div>
+        <input class="field-input" id="cl-industry" placeholder="SaaS, Agency, etc."></div>
+      <div class="field full"><div class="field-label">Notes</div>
+        <input class="field-input" id="cl-notes" placeholder="How you met, what they need…"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-primary" onclick="addClient()">Add Client</button>
+      <button class="btn btn-ghost" onclick="toggleAddClient()">Cancel</button>
+    </div>
+  </div>
+
+  <div id="clientsList"></div>
+</div>
+
+
+<!-- ════════════════════════════════
+     PROJECTS
+════════════════════════════════ -->
+<div id="page-projects" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Project <span>Board</span></div>
+      <div class="page-subtitle">Everything in motion — what's due, what's stalled, what shipped.</div>
+    </div>
+    <button class="btn btn-primary" onclick="openAddProject()">+ New Project</button>
+  </div>
+  <div class="projects-cols" id="projectsBoard"></div>
+</div>
+
+
+<!-- ════════════════════════════════
+     INVOICES
+════════════════════════════════ -->
+<div id="page-invoices" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Invoice <span>Register</span></div>
+      <div class="page-subtitle">Every invoice you've sent. Every dollar owed.</div>
+    </div>
+    <button class="btn btn-primary" id="addInvoiceBtn" onclick="openAddInvoice()">+ New Invoice</button>
+  </div>
+
+  <div class="inv-summary">
+    <div class="inv-sum-cell">
+      <div class="inv-sum-val" id="invTotalPaid" style="color:var(--green)">$0</div>
+      <div class="inv-sum-label">Collected</div>
+    </div>
+    <div class="inv-sum-cell">
+      <div class="inv-sum-val" id="invTotalSent" style="color:var(--gold)">$0</div>
+      <div class="inv-sum-label">Awaiting Payment</div>
+    </div>
+    <div class="inv-sum-cell">
+      <div class="inv-sum-val" id="invTotalOverdue" style="color:var(--red)">$0</div>
+      <div class="inv-sum-label">Overdue</div>
+    </div>
+    <div class="inv-sum-cell">
+      <div class="inv-sum-val" id="invCount">0</div>
+      <div class="inv-sum-label">Total Invoices</div>
+    </div>
+  </div>
+
+  <div class="invoices-table">
+    <div class="inv-header">
+      <div class="inv-cell">Number</div>
+      <div class="inv-cell">Client</div>
+      <div class="inv-cell">Amount</div>
+      <div class="inv-cell">Issued</div>
+      <div class="inv-cell">Due</div>
+      <div class="inv-cell">Status</div>
+    </div>
+    <div id="invoicesList"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     SETTINGS
+════════════════════════════════ -->
+<div id="page-settings" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Business <span>Settings</span></div>
+      <div class="page-subtitle">Your financial profile and preferences.</div>
+    </div>
+  </div>
+  <div class="settings-grid">
+    <div class="settings-section">
+      <div class="settings-title">About You</div>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field"><div class="field-label">Your Name</div>
+          <input class="field-input" id="set-name" placeholder="Your name" oninput="saveSettings()"></div>
+        <div class="field"><div class="field-label">Business Name</div>
+          <input class="field-input" id="set-biz" placeholder="Your company name" oninput="saveSettings()"></div>
+        <div class="field"><div class="field-label">Currency</div>
+          <select class="field-input" id="set-currency" onchange="saveSettings()">
+            <option value="$">USD ($)</option>
+            <option value="£">GBP (£)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₹">INR (₹)</option>
+            <option value="¥">JPY (¥)</option>
+            <option value="C$">CAD (C$)</option>
+            <option value="A$">AUD (A$)</option>
+          </select></div>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-title">Financial Profile</div>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field"><div class="field-label">Monthly Expenses / Burn ($)</div>
+          <input class="field-input" id="set-burn" placeholder="3000" type="number" oninput="saveSettings()"></div>
+        <div class="field"><div class="field-label">Cash on Hand ($)</div>
+          <input class="field-input" id="set-cash" placeholder="10000" type="number" oninput="saveSettings()"></div>
+        <div class="field"><div class="field-label">Contact Reminder (days)</div>
+          <input class="field-input" id="set-contact-days" placeholder="30" type="number" oninput="saveSettings()">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--ink4);margin-top:4px">
+            Alert when a client hasn't been contacted in this many days
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="settings-section" style="grid-column:1/-1">
+      <div class="settings-title">Data</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn" onclick="exportData()">Export All Data (JSON)</button>
+        <button class="btn" onclick="importData()">Import Data</button>
+        <button class="btn btn-ghost" onclick="loadDemo()" style="border-color:var(--gold);color:var(--gold)">Load Demo Data</button>
+        <button class="btn" style="color:var(--red);border-color:var(--red)" onclick="clearAll()">Clear All Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+
+<!-- ════ MODALS ════ -->
+
+<!-- Add Project -->
+<div class="modal-backdrop" id="addProjectModal">
+  <div class="modal">
+    <div class="modal-title">New Project</div>
+    <div class="form-grid">
+      <div class="field full"><div class="field-label">Project Name</div>
+        <input class="field-input" id="pr-name" placeholder="Website redesign"></div>
+      <div class="field"><div class="field-label">Client</div>
+        <select class="field-input" id="pr-client"></select></div>
+      <div class="field"><div class="field-label">Value ($)</div>
+        <input class="field-input" id="pr-value" type="number" placeholder="5000"></div>
+      <div class="field"><div class="field-label">Deadline</div>
+        <input class="field-input" id="pr-deadline" type="date"></div>
+      <div class="field"><div class="field-label">Status</div>
+        <select class="field-input" id="pr-status">
+          <option value="lead">Lead</option>
+          <option value="proposal">Proposal</option>
+          <option value="active" selected>Active</option>
+          <option value="complete">Complete</option>
+        </select></div>
+      <div class="field full"><div class="field-label">Notes</div>
+        <input class="field-input" id="pr-notes" placeholder="Scope, deliverables…"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('addProjectModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addProject()">Add Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Invoice -->
+<div class="modal-backdrop" id="addInvoiceModal">
+  <div class="modal">
+    <div class="modal-title">New Invoice</div>
+    <div class="form-grid">
+      <div class="field"><div class="field-label">Invoice #</div>
+        <input class="field-input" id="inv-num" placeholder="INV-001"></div>
+      <div class="field"><div class="field-label">Client</div>
+        <select class="field-input" id="inv-client"></select></div>
+      <div class="field"><div class="field-label">Amount ($)</div>
+        <input class="field-input" id="inv-amount" type="number" placeholder="2500"></div>
+      <div class="field"><div class="field-label">Status</div>
+        <select class="field-input" id="inv-status">
+          <option value="draft">Draft</option>
+          <option value="sent" selected>Sent</option>
+          <option value="paid">Paid</option>
+          <option value="overdue">Overdue</option>
+        </select></div>
+      <div class="field"><div class="field-label">Issue Date</div>
+        <input class="field-input" id="inv-issued" type="date"></div>
+      <div class="field"><div class="field-label">Due Date</div>
+        <input class="field-input" id="inv-due" type="date"></div>
+      <div class="field full"><div class="field-label">Description</div>
+        <input class="field-input" id="inv-desc" placeholder="Services for May 2026…"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('addInvoiceModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addInvoice()">Create Invoice</button>
+    </div>
+  </div>
+</div>
+
+<!-- Client Detail -->
+<div class="modal-backdrop" id="clientDetailModal">
+  <div class="modal">
+    <div class="modal-title" id="cdName">Client Name</div>
+    <div id="cdBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('clientDetailModal')">Close</button>
+      <button class="btn btn-primary" onclick="logContact()">Log Contact Today</button>
+      <button class="btn" style="color:var(--red);border-color:var(--red)" id="cdDeleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════
+let D = {
+  clients:  [],
+  projects: [],
+  invoices: [],
+  todos:    [],
+  settings: {
+    name: 'Founder', biz: '', currency: '$',
+    burn: 3000, cash: 10000, contactDays: 30,
+  },
+};
+let selectedClientId = null;
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+function init() {
+  loadData();
+  setDateDisplay();
+  renderAll();
+  loadSettingsUI();
+  setTimeout(() => {
+    renderDashboard();
+  }, 100);
+}
+
+function setDateDisplay() {
+  const now = new Date();
+  const h   = now.getHours();
+  const greeting = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+  document.getElementById('greeting').textContent = greeting;
+  document.getElementById('userName').textContent =
+    D.settings.name || 'Founder';
+
+  document.getElementById('dateDisplay').innerHTML =
+    now.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' }) +
+    '<br>' + now.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+
+  const todayDate = now.toLocaleDateString('en-US', { month:'long', day:'numeric' });
+  const todayDay  = now.toLocaleDateString('en-US', { weekday:'long', year:'numeric' });
+  document.getElementById('todayDate').textContent = todayDate;
+  document.getElementById('todayDay').textContent  = todayDay;
+}
+
+// ════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('page-' + id).classList.add('fade-in');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.textContent.trim().toLowerCase().startsWith(id.substring(0,4))) {
+      n.classList.add('active');
+    }
+  });
+  window.scrollTo(0,0);
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'clients')   renderClients();
+  if (id === 'projects')  renderProjects();
+  if (id === 'invoices')  renderInvoices();
+}
+
+// ════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════
+function renderDashboard() {
+  const cur     = D.settings.currency;
+  const burn    = D.settings.burn || 0;
+  const cash    = D.settings.cash || 0;
+  const mrr     = D.clients
+    .filter(c => c.status === 'active')
+    .reduce((a, c) => a + (parseFloat(c.value) || 0), 0);
+
+  // Also count paid invoices this month
+  const now = new Date();
+  const thisMonth = now.getMonth(), thisYear = now.getFullYear();
+  const monthRevenue = D.invoices
+    .filter(inv => {
+      if (inv.status !== 'paid') return false;
+      const d = new Date(inv.issued);
+      return d.getMonth() === thisMonth && d.getFullYear() === thisYear;
+    })
+    .reduce((a, inv) => a + (parseFloat(inv.amount) || 0), 0);
+
+  const effectiveMRR = Math.max(mrr, monthRevenue);
+  const netMonthly   = effectiveMRR - burn;
+  const runway       = burn > 0 ? (netMonthly >= 0 ? 999 : Math.floor(cash / burn)) : 999;
+
+  // Runway display
+  const runwayEl = document.getElementById('runwayMonths');
+  runwayEl.textContent = runway >= 999 ? '∞' : runway;
+  runwayEl.className   = 'runway-months ' +
+    (runway >= 12 ? 'healthy' : runway >= 6 ? 'warning' : 'critical');
+
+  const barPct = runway >= 999 ? 100 : Math.min(100, (runway / 24) * 100);
+  const barFill = document.getElementById('runwayBar');
+  barFill.style.width      = barPct + '%';
+  barFill.style.background = runway >= 12 ? '#5cb878' : runway >= 6 ? '#d4a017' : '#e05050';
+
+  document.getElementById('runwayMRR').textContent  = fmt(effectiveMRR);
+  document.getElementById('runwayBurn').textContent = fmt(burn);
+  document.getElementById('runwayCash').textContent = fmt(cash);
+
+  // Stats
+  const outstanding = D.invoices
+    .filter(i => i.status === 'sent')
+    .reduce((a,i) => a + (parseFloat(i.amount)||0), 0);
+  const overdue = D.invoices
+    .filter(i => i.status === 'overdue')
+    .reduce((a,i) => a + (parseFloat(i.amount)||0), 0);
+  const activeClients  = D.clients.filter(c => c.status === 'active').length;
+  const activeProjects = D.projects.filter(p => p.status === 'active').length;
+
+  document.getElementById('statReceivable').textContent  = fmt(outstanding);
+  document.getElementById('statActiveClients').textContent  = activeClients;
+  document.getElementById('statActiveProjects').textContent = activeProjects;
+  document.getElementById('statOverdue').textContent     = fmt(overdue);
+
+  // Alerts
+  renderAlerts(overdue, runway);
+
+  // Revenue chart (last 6 months of paid invoices)
+  renderRevenueChart();
+
+  // Contact due
+  renderContactDue();
+
+  // Todos
+  renderTodos();
+}
+
+function renderAlerts(overdue, runway) {
+  const alerts = [];
+  if (overdue > 0) {
+    alerts.push(`<div class="alert-item danger">
+      <div class="alert-icon">⚠</div>
+      <div class="alert-text"><strong>${fmt(overdue)} overdue</strong> — Follow up on unpaid invoices.</div>
+      <div class="alert-action"><button class="btn btn-sm" onclick="showPage('invoices')">View</button></div>
+    </div>`);
+  }
+  if (runway < 6 && runway < 999) {
+    alerts.push(`<div class="alert-item danger">
+      <div class="alert-icon">🔴</div>
+      <div class="alert-text"><strong>${runway} months runway</strong> — Critical. Prioritize sales.</div>
+    </div>`);
+  } else if (runway < 12 && runway < 999) {
+    alerts.push(`<div class="alert-item">
+      <div class="alert-icon">🟡</div>
+      <div class="alert-text"><strong>${runway} months runway</strong> — Time to prospect new clients.</div>
+    </div>`);
+  }
+
+  // Overdue contacts
+  const contactDays = D.settings.contactDays || 30;
+  const overdueContacts = D.clients.filter(c => {
+    if (c.status !== 'active') return false;
+    if (!c.lastContact) return true;
+    const days = Math.floor((Date.now() - new Date(c.lastContact)) / 86400000);
+    return days > contactDays;
+  });
+  if (overdueContacts.length) {
+    alerts.push(`<div class="alert-item">
+      <div class="alert-icon">📬</div>
+      <div class="alert-text"><strong>${overdueContacts.length} client${overdueContacts.length>1?'s':''}</strong> haven't been contacted in ${contactDays}+ days.</div>
+      <div class="alert-action"><button class="btn btn-sm" onclick="showPage('clients')">View</button></div>
+    </div>`);
+  }
+  if (!alerts.length) {
+    alerts.push(`<div class="alert-item ok" style="display:flex">
+      <div class="alert-icon">✓</div>
+      <div class="alert-text">No alerts. Business looks good.</div>
+    </div>`);
+  }
+  document.getElementById('alertsRow').innerHTML = alerts.join('');
+}
+
+function renderRevenueChart() {
+  const now = new Date();
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push({ year: d.getFullYear(), month: d.getMonth(),
+                  label: d.toLocaleDateString('en-US',{month:'short'}) });
+  }
+  const data = months.map(m => {
+    const rev = D.invoices
+      .filter(inv => {
+        if (inv.status !== 'paid') return false;
+        const d = new Date(inv.issued);
+        return d.getMonth() === m.month && d.getFullYear() === m.year;
+      })
+      .reduce((a,i) => a + (parseFloat(i.amount)||0), 0);
+    return { ...m, rev };
+  });
+  const maxRev = Math.max(...data.map(d => d.rev), 1);
+  const el = document.getElementById('revenueChart');
+  const isCurrentMonth = (m) => m.month === now.getMonth() && m.year === now.getFullYear();
+  el.innerHTML = data.map(d => {
+    const h = Math.max(4, (d.rev / maxRev) * 70);
+    return `<div class="bar-col">
+      <div class="bar-val">${d.rev > 0 ? fmtShort(d.rev) : ''}</div>
+      <div class="bar-fill ${isCurrentMonth(d)?'current':''}" style="height:${h}px"></div>
+      <div class="bar-label">${d.label}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderContactDue() {
+  const contactDays = D.settings.contactDays || 30;
+  const due = D.clients
+    .filter(c => c.status === 'active')
+    .map(c => {
+      const days = c.lastContact
+        ? Math.floor((Date.now() - new Date(c.lastContact)) / 86400000)
+        : 999;
+      return { ...c, daysSince: days };
+    })
+    .filter(c => c.daysSince >= contactDays)
+    .sort((a,b) => b.daysSince - a.daysSince)
+    .slice(0, 6);
+
+  const el = document.getElementById('contactDueList');
+  if (!due.length) {
+    el.innerHTML = '<div style="font-family:var(--body);font-style:italic;color:var(--ink4);padding:12px 0">All clients contacted recently ✓</div>';
+    return;
+  }
+  el.innerHTML = due.map(c => {
+    const dot = c.daysSince > 60 ? 'danger' : c.daysSince > 30 ? 'stale' : 'fresh';
+    return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div class="contact-dot ${dot}"></div>
+      <div style="flex:1;font-size:14px;font-weight:500">${esc(c.name)}</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--ink4)">${c.daysSince >= 999 ? 'never' : c.daysSince + 'd ago'}</div>
+      <button class="btn btn-sm" onclick="quickLogContact('${c.id}')">Log Contact</button>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════
+// TODOS
+// ════════════════════════════════════════════════
+function addTodo() {
+  const input = document.getElementById('todoInput');
+  const text  = input.value.trim();
+  if (!text) return;
+  const todayKey = new Date().toISOString().slice(0,10);
+  D.todos = D.todos.filter(t => t.date === todayKey || !t.done);
+  D.todos.push({ id: uid(), text, done: false, date: todayKey });
+  input.value = '';
+  saveData();
+  renderTodos();
+}
+
+function toggleTodo(id) {
+  const t = D.todos.find(t => t.id === id);
+  if (t) { t.done = !t.done; saveData(); renderTodos(); }
+}
+
+function renderTodos() {
+  const todayKey = new Date().toISOString().slice(0,10);
+  const todayTodos = D.todos.filter(t => t.date === todayKey);
+  const el = document.getElementById('todayTodos');
+  if (!todayTodos.length) {
+    el.innerHTML = '<div style="font-family:var(--body);font-style:italic;color:var(--ink4);padding:8px 0;font-size:13px">No tasks yet today.</div>';
+    return;
+  }
+  el.innerHTML = todayTodos.map(t => `
+    <div class="today-todo-item">
+      <div class="todo-check ${t.done?'done':''}" onclick="toggleTodo('${t.id}')">
+        ${t.done ? '✓' : ''}
+      </div>
+      <div class="todo-text ${t.done?'done':''}">${esc(t.text)}</div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════
+// CLIENTS
+// ════════════════════════════════════════════════
+const CLIENT_COLORS = ['#b8860b','#1a5c2a','#1a3a5c','#6b1a1a','#3d1a6b','#1a5c5c'];
+
+function toggleAddClient() {
+  const f = document.getElementById('addClientForm');
+  f.classList.toggle('open');
+  if (f.classList.contains('open')) document.getElementById('cl-name').focus();
+}
+
+function addClient() {
+  const name = document.getElementById('cl-name').value.trim();
+  if (!name) { alert('Enter a client name.'); return; }
+  const client = {
+    id:          uid(),
+    name,
+    contact:     document.getElementById('cl-contact').value.trim(),
+    email:       document.getElementById('cl-email').value.trim(),
+    status:      document.getElementById('cl-status').value,
+    value:       parseFloat(document.getElementById('cl-value').value) || 0,
+    industry:    document.getElementById('cl-industry').value.trim(),
+    notes:       document.getElementById('cl-notes').value.trim(),
+    lastContact: null,
+    createdAt:   new Date().toISOString(),
+    color:       CLIENT_COLORS[D.clients.length % CLIENT_COLORS.length],
+  };
+  D.clients.push(client);
+  saveData();
+  // Clear form
+  ['cl-name','cl-contact','cl-email','cl-value','cl-industry','cl-notes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  toggleAddClient();
+  renderClients();
+  renderDashboard();
+}
+
+function renderClients() {
+  const el = document.getElementById('clientsList');
+  if (!D.clients.length) {
+    el.innerHTML = '<div class="empty-state">No clients yet.<br>Add your first client above.</div>';
+    return;
+  }
+  const sorted = [...D.clients].sort((a,b) => {
+    const order = {active:0,prospect:1,lead:2,inactive:3};
+    return (order[a.status]||4) - (order[b.status]||4);
+  });
+  el.innerHTML = '<div class="clients-grid">' + sorted.map(c => {
+    const daysSince = c.lastContact
+      ? Math.floor((Date.now() - new Date(c.lastContact)) / 86400000)
+      : null;
+    const contactDays = D.settings.contactDays || 30;
+    const dot = !daysSince ? 'danger' : daysSince > contactDays ? 'stale' : 'fresh';
+    const contactText = !daysSince ? 'Never contacted'
+      : daysSince === 0 ? 'Today' : daysSince + ' days ago';
+    return `<div class="client-card" onclick="openClientDetail('${c.id}')">
+      <div class="client-accent" style="background:${c.color}"></div>
+      <div class="client-body">
+        <div class="client-row1">
+          <div class="client-name">${esc(c.name)}</div>
+          <div class="client-value">${c.value > 0 ? fmt(c.value)+'/mo' : ''}</div>
+        </div>
+        <div class="client-row2">
+          <span class="client-status-chip status-${c.status}">${c.status}</span>
+          ${c.industry ? `<span>${esc(c.industry)}</span>` : ''}
+          <span class="client-last-contact">
+            <span class="contact-dot ${dot}"></span>
+            ${contactText}
+          </span>
+        </div>
+      </div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function openClientDetail(id) {
+  selectedClientId = id;
+  const c = D.clients.find(c => c.id === id);
+  if (!c) return;
+  document.getElementById('cdName').textContent = c.name;
+  const daysSince = c.lastContact
+    ? Math.floor((Date.now() - new Date(c.lastContact)) / 86400000)
+    : null;
+  const clientInvoices = D.invoices.filter(i => i.client === c.id);
+  const totalBilled = clientInvoices.reduce((a,i) => a + (parseFloat(i.amount)||0), 0);
+  document.getElementById('cdBody').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+      <div><div class="field-label">Contact</div><div style="margin-top:4px">${esc(c.contact||'—')}</div></div>
+      <div><div class="field-label">Email</div><div style="margin-top:4px">${c.email?`<a href="mailto:${esc(c.email)}" style="color:var(--blue)">${esc(c.email)}</a>`:'—'}</div></div>
+      <div><div class="field-label">Industry</div><div style="margin-top:4px">${esc(c.industry||'—')}</div></div>
+      <div><div class="field-label">Monthly Value</div><div style="margin-top:4px;font-family:var(--mono);font-weight:600;color:var(--green)">${fmt(c.value)}/mo</div></div>
+      <div><div class="field-label">Last Contact</div><div style="margin-top:4px;font-family:var(--mono)">${daysSince===null?'Never':daysSince===0?'Today':daysSince+' days ago'}</div></div>
+      <div><div class="field-label">Lifetime Billed</div><div style="margin-top:4px;font-family:var(--mono);font-weight:600">${fmt(totalBilled)}</div></div>
+    </div>
+    ${c.notes ? `<div><div class="field-label">Notes</div><div style="margin-top:6px;font-size:14px;color:var(--ink2);line-height:1.7">${esc(c.notes)}</div></div>` : ''}
+    ${clientInvoices.length ? `
+    <div style="margin-top:16px">
+      <div class="field-label" style="margin-bottom:8px">Invoices (${clientInvoices.length})</div>
+      ${clientInvoices.slice(0,3).map(i => `
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12px">
+          <span style="color:var(--ink3)">${esc(i.num)}</span>
+          <span>${fmt(i.amount)}</span>
+          <span class="inv-status-chip inv-${i.status}">${i.status}</span>
+        </div>`).join('')}
+    </div>` : ''}
+  `;
+  document.getElementById('cdDeleteBtn').onclick = () => deleteClient(id);
+  openModal('clientDetailModal');
+}
+
+function logContact() {
+  if (!selectedClientId) return;
+  const c = D.clients.find(c => c.id === selectedClientId);
+  if (c) { c.lastContact = new Date().toISOString(); saveData(); renderClients(); renderDashboard(); }
+  closeModal('clientDetailModal');
+}
+
+function quickLogContact(id) {
+  const c = D.clients.find(c => c.id === id);
+  if (c) { c.lastContact = new Date().toISOString(); saveData(); renderDashboard(); }
+}
+
+function deleteClient(id) {
+  if (!confirm('Delete this client? Their invoices and projects will remain.')) return;
+  D.clients = D.clients.filter(c => c.id !== id);
+  saveData(); renderClients(); renderDashboard();
+  closeModal('clientDetailModal');
+}
+
+// ════════════════════════════════════════════════
+// PROJECTS
+// ════════════════════════════════════════════════
+const PROJECT_COLS = [
+  { id:'lead',     label:'Lead',     col:'#9e968e' },
+  { id:'proposal', label:'Proposal', col:'#b8860b' },
+  { id:'active',   label:'Active',   col:'#1a5c2a' },
+  { id:'complete', label:'Complete', col:'#1a3a5c' },
+];
+
+function openAddProject() {
+  // Populate client select
+  const sel = document.getElementById('pr-client');
+  sel.innerHTML = '<option value="">— No client —</option>' +
+    D.clients.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  // Default deadline to 30 days
+  const d = new Date(); d.setDate(d.getDate() + 30);
+  document.getElementById('pr-deadline').value = d.toISOString().slice(0,10);
+  openModal('addProjectModal');
+}
+
+function addProject() {
+  const name = document.getElementById('pr-name').value.trim();
+  if (!name) { alert('Enter a project name.'); return; }
+  D.projects.push({
+    id:       uid(),
+    name,
+    client:   document.getElementById('pr-client').value,
+    value:    parseFloat(document.getElementById('pr-value').value) || 0,
+    deadline: document.getElementById('pr-deadline').value,
+    status:   document.getElementById('pr-status').value,
+    notes:    document.getElementById('pr-notes').value.trim(),
+    createdAt: new Date().toISOString(),
+  });
+  saveData();
+  closeModal('addProjectModal');
+  renderProjects();
+}
+
+function renderProjects() {
+  const board = document.getElementById('projectsBoard');
+  board.innerHTML = PROJECT_COLS.map(col => {
+    const projects = D.projects.filter(p => p.status === col.id);
+    return `<div>
+      <div class="project-col-header" style="border-bottom-color:${col.col}">
+        <span style="color:${col.col}">${col.label}</span>
+        <span class="col-count">${projects.length}</span>
+      </div>
+      ${projects.length ? projects.map(p => renderProjectCard(p)).join('') :
+        `<div style="font-family:var(--body);font-style:italic;color:var(--ink5);font-size:13px;padding:8px 0">None</div>`}
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="openAddProject()">+ Add</button>
+    </div>`;
+  }).join('');
+}
+
+function renderProjectCard(p) {
+  const client = D.clients.find(c => c.id === p.client);
+  const now    = new Date();
+  const due    = p.deadline ? new Date(p.deadline) : null;
+  const isOverdue = due && due < now && p.status !== 'complete';
+  const daysLeft  = due ? Math.ceil((due - now) / 86400000) : null;
+  const dueText   = !due ? '' : isOverdue
+    ? `${Math.abs(daysLeft)}d overdue`
+    : daysLeft === 0 ? 'Due today'
+    : `${daysLeft}d left`;
+  return `<div class="project-card" onclick="moveProject('${p.id}')">
+    <div class="project-name">${esc(p.name)}</div>
+    <div class="project-client">${client ? esc(client.name) : '—'}</div>
+    ${p.value > 0 ? `<div class="project-value">${fmt(p.value)}</div>` : ''}
+    ${due ? `<div class="project-deadline ${isOverdue?'overdue':''}">
+      <div class="deadline-dot" style="background:${isOverdue?'var(--red)':daysLeft<7?'var(--gold)':'var(--green)'}"></div>
+      ${dueText}
+    </div>` : ''}
+  </div>`;
+}
+
+function moveProject(id) {
+  const p    = D.projects.find(p => p.id === id);
+  if (!p) return;
+  const cols = ['lead','proposal','active','complete'];
+  const idx  = cols.indexOf(p.status);
+  if (idx < cols.length - 1) {
+    p.status = cols[idx + 1];
+    saveData(); renderProjects();
+  }
+}
+
+// ════════════════════════════════════════════════
+// INVOICES
+// ════════════════════════════════════════════════
+let invoiceCounter = 1;
+
+function openAddInvoice() {
+  const sel = document.getElementById('inv-client');
+  sel.innerHTML = '<option value="">— No client —</option>' +
+    D.clients.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  const existing = D.invoices.filter(i => i.num.startsWith('INV-'));
+  invoiceCounter = existing.length + 1;
+  document.getElementById('inv-num').value    = 'INV-' + String(invoiceCounter).padStart(3,'0');
+  const today = new Date().toISOString().slice(0,10);
+  const due30 = new Date(); due30.setDate(due30.getDate()+30);
+  document.getElementById('inv-issued').value = today;
+  document.getElementById('inv-due').value    = due30.toISOString().slice(0,10);
+  openModal('addInvoiceModal');
+}
+
+function addInvoice() {
+  const amount = parseFloat(document.getElementById('inv-amount').value);
+  if (!amount) { alert('Enter an amount.'); return; }
+  D.invoices.push({
+    id:     uid(),
+    num:    document.getElementById('inv-num').value.trim() || 'INV-' + uid().slice(0,4).toUpperCase(),
+    client: document.getElementById('inv-client').value,
+    amount,
+    status: document.getElementById('inv-status').value,
+    issued: document.getElementById('inv-issued').value,
+    due:    document.getElementById('inv-due').value,
+    desc:   document.getElementById('inv-desc').value.trim(),
+    createdAt: new Date().toISOString(),
+  });
+  saveData();
+  closeModal('addInvoiceModal');
+  renderInvoices();
+  renderDashboard();
+}
+
+function renderInvoices() {
+  const paid    = D.invoices.filter(i => i.status==='paid').reduce((a,i)=>a+parseFloat(i.amount||0),0);
+  const sent    = D.invoices.filter(i => i.status==='sent').reduce((a,i)=>a+parseFloat(i.amount||0),0);
+  const overdue = D.invoices.filter(i => i.status==='overdue').reduce((a,i)=>a+parseFloat(i.amount||0),0);
+  document.getElementById('invTotalPaid').textContent    = fmt(paid);
+  document.getElementById('invTotalSent').textContent    = fmt(sent);
+  document.getElementById('invTotalOverdue').textContent = fmt(overdue);
+  document.getElementById('invCount').textContent        = D.invoices.length;
+
+  const el = document.getElementById('invoicesList');
+  if (!D.invoices.length) {
+    el.innerHTML = `<div style="padding:40px;text-align:center;font-family:var(--body);font-style:italic;color:var(--ink4)">No invoices yet.</div>`;
+    return;
+  }
+  const sorted = [...D.invoices].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  el.innerHTML = sorted.map(inv => {
+    const client = D.clients.find(c => c.id === inv.client);
+    const statusCycles = { draft:'sent', sent:'paid', paid:'draft', overdue:'paid' };
+    return `<div class="inv-row">
+      <div class="inv-num">${esc(inv.num)}</div>
+      <div class="inv-client">${client ? esc(client.name) : esc(inv.desc||'—')}</div>
+      <div class="inv-amount">${fmt(inv.amount)}</div>
+      <div class="inv-date">${inv.issued || '—'}</div>
+      <div class="inv-date">${inv.due || '—'}</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="inv-status-chip inv-${inv.status}" style="cursor:pointer"
+              onclick="cycleInvoiceStatus('${inv.id}')" title="Click to change status">
+          ${inv.status}
+        </span>
+        <button class="btn btn-ghost btn-sm" onclick="deleteInvoice('${inv.id}')"
+                style="padding:2px 6px;border-color:transparent;color:var(--ink5)">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function cycleInvoiceStatus(id) {
+  const inv = D.invoices.find(i => i.id === id);
+  if (!inv) return;
+  const cycle = ['draft','sent','paid','overdue'];
+  const idx = cycle.indexOf(inv.status);
+  inv.status = cycle[(idx+1) % cycle.length];
+  saveData(); renderInvoices(); renderDashboard();
+}
+
+function deleteInvoice(id) {
+  if (!confirm('Delete this invoice?')) return;
+  D.invoices = D.invoices.filter(i => i.id !== id);
+  saveData(); renderInvoices(); renderDashboard();
+}
+
+// ════════════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════════════
+function loadSettingsUI() {
+  const s = D.settings;
+  document.getElementById('set-name').value         = s.name || '';
+  document.getElementById('set-biz').value          = s.biz  || '';
+  document.getElementById('set-burn').value         = s.burn || 3000;
+  document.getElementById('set-cash').value         = s.cash || 10000;
+  document.getElementById('set-contact-days').value = s.contactDays || 30;
+  document.getElementById('set-currency').value     = s.currency || '$';
+}
+
+function saveSettings() {
+  D.settings.name        = document.getElementById('set-name').value;
+  D.settings.biz         = document.getElementById('set-biz').value;
+  D.settings.burn        = parseFloat(document.getElementById('set-burn').value) || 0;
+  D.settings.cash        = parseFloat(document.getElementById('set-cash').value) || 0;
+  D.settings.contactDays = parseInt(document.getElementById('set-contact-days').value) || 30;
+  D.settings.currency    = document.getElementById('set-currency').value;
+  saveData();
+  document.getElementById('userName').textContent = D.settings.name || 'Founder';
+}
+
+// ════════════════════════════════════════════════
+// DEMO DATA
+// ════════════════════════════════════════════════
+function loadDemo() {
+  if (!confirm('Load demo data? This will add sample clients, projects, and invoices.')) return;
+  const now = new Date();
+  const mo  = (offset) => {
+    const d = new Date(now); d.setMonth(d.getMonth()+offset); return d.toISOString().slice(0,10);
+  };
+  D.clients = [
+    { id:'c1', name:'Apex Digital', contact:'Sarah Chen', email:'sarah@apex.io', status:'active', value:4500, industry:'SaaS', notes:'Retainer client since 2023. Needs monthly strategy reports.', lastContact: mo(-0.5), color:'#b8860b', createdAt: mo(-6) },
+    { id:'c2', name:'Bloom Studio', contact:'Marcus Lee', email:'marcus@bloom.co', status:'active', value:2800, industry:'Design Agency', notes:'Web projects on demand.', lastContact: mo(-1.5), color:'#1a5c2a', createdAt: mo(-12) },
+    { id:'c3', name:'Forge Labs', contact:'Priya Nair', email:'priya@forgelabs.com', status:'prospect', value:0, industry:'Startup', notes:'Intro call went well. Waiting on budget approval.', lastContact: mo(-0.2), color:'#1a3a5c', createdAt: mo(-0.5) },
+    { id:'c4', name:'Meridian Group', contact:'Tom Walsh', email:'tom@meridian.com', status:'inactive', value:0, industry:'Consulting', notes:'Project ended Jan 2025. Good relationship.', lastContact: mo(-4), color:'#6b1a1a', createdAt: mo(-18) },
+  ];
+  D.projects = [
+    { id:'p1', name:'Q2 Growth Strategy', client:'c1', value:8500, deadline: mo(1), status:'active', notes:'Deliverable: 40-page deck + workshop', createdAt: mo(-1) },
+    { id:'p2', name:'Brand Refresh', client:'c2', value:12000, deadline: mo(2), status:'active', notes:'Logo + guidelines + 3 templates', createdAt: mo(-0.5) },
+    { id:'p3', name:'Market Research Report', client:'c1', value:4200, deadline: mo(0.5), status:'proposal', notes:'Sent proposal 3 days ago', createdAt: mo(-0.2) },
+    { id:'p4', name:'Website Audit', client:'c3', value:2500, deadline: mo(0.2), status:'lead', notes:'Scoping call next week', createdAt: mo(-0.1) },
+    { id:'p5', name:'Annual Report Design', client:'c4', value:6800, deadline: mo(-2), status:'complete', notes:'Final files delivered', createdAt: mo(-4) },
+  ];
+  D.invoices = [
+    { id:'i1', num:'INV-001', client:'c1', amount:4500, status:'paid', issued: mo(-3), due: mo(-2), desc:'Strategy retainer March', createdAt: mo(-3) },
+    { id:'i2', num:'INV-002', client:'c2', amount:2800, status:'paid', issued: mo(-2), due: mo(-1), desc:'Design sprint April', createdAt: mo(-2) },
+    { id:'i3', num:'INV-003', client:'c1', amount:4500, status:'paid', issued: mo(-2), due: mo(-1), desc:'Strategy retainer April', createdAt: mo(-2) },
+    { id:'i4', num:'INV-004', client:'c2', amount:2800, status:'paid', issued: mo(-1), due: mo(0), desc:'Design sprint May', createdAt: mo(-1) },
+    { id:'i5', num:'INV-005', client:'c1', amount:4500, status:'sent', issued: mo(-0.3), due: mo(0.7), desc:'Strategy retainer May', createdAt: mo(-0.3) },
+    { id:'i6', num:'INV-006', client:'c2', amount:3200, status:'overdue', issued: mo(-1.5), due: mo(-0.5), desc:'Brand identity Phase 1', createdAt: mo(-1.5) },
+  ];
+  D.settings = { name:'Alex Rivera', biz:'Rivera Consulting', currency:'$', burn:3200, cash:18500, contactDays:30 };
+  D.todos = [];
+  saveData();
+  loadSettingsUI();
+  renderAll();
+  alert('Demo data loaded! Click around to explore.');
+}
+
+// ════════════════════════════════════════════════
+// MODAL HELPERS
+// ════════════════════════════════════════════════
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ════════════════════════════════════════════════
+// DATA PERSISTENCE
+// ════════════════════════════════════════════════
+function saveData() {
+  localStorage.setItem('1pos_data', JSON.stringify(D));
+}
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem('1pos_data');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      D = { ...D, ...parsed };
+    }
+  } catch { }
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '1pos-backup-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+function importData() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        D = JSON.parse(ev.target.result);
+        saveData(); renderAll(); loadSettingsUI();
+        alert('Data imported successfully!');
+      } catch { alert('Invalid JSON file.'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function clearAll() {
+  if (!confirm('Delete ALL data? This cannot be undone.')) return;
+  localStorage.removeItem('1pos_data');
+  D = { clients:[], projects:[], invoices:[], todos:[],
+        settings:{ name:'Founder', biz:'', currency:'$', burn:3000, cash:10000, contactDays:30 } };
+  renderAll(); loadSettingsUI();
+}
+
+// ════════════════════════════════════════════════
+// RENDER ALL
+// ════════════════════════════════════════════════
+function renderAll() {
+  setDateDisplay();
+  renderDashboard();
+  renderClients();
+  renderProjects();
+  renderInvoices();
+}
+
+// ════════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════════
+function uid() { return Math.random().toString(36).slice(2,10); }
+function fmt(n) {
+  const c = D.settings.currency || '$';
+  return c + (parseFloat(n)||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+function fmtShort(n) {
+  const c = D.settings.currency || '$';
+  if (n >= 1000) return c + (n/1000).toFixed(1) + 'k';
+  return c + n;
+}
+function esc(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  }
+});
+
+// Update time every minute
+setInterval(setDateDisplay, 60000);
+
+// Init
+init();
+</script>
+</body>
+</html>
